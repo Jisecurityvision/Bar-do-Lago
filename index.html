@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BAR DO LAGO — Controle Profissional</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/crest.jpg" alt="Brasao" class="crest">
+      <h1>BAR DO LAGO</h1>
+    </div>
+    <div class="controls" id="controls">
+      <button id="btn-login" class="btn outline">Entrar</button>
+    </div>
+  </header>
+
+  <main class="container" id="app" style="display:none;">
+    <section class="panel">
+      <h2>Usuário / Funcionários</h2>
+      <form id="form-login" class="hidden">
+        <input id="u-pin" placeholder="PIN (ex: 1234)" inputmode="numeric"/>
+        <button type="submit" class="btn primary">Entrar</button>
+        <button id="btn-logout" type="button" class="btn outline">Sair</button>
+      </form>
+      <div id="user-info" class="hidden">
+        <div>Usuário: <strong id="user-name"></strong></div>
+        <div>Função: <span id="user-role"></span></div>
+      </div>
+      <hr/>
+      <h3>Gerenciar Funcionários</h3>
+      <form id="form-employee">
+        <input id="emp-name" placeholder="Nome do funcionario" required/>
+        <input id="emp-pin" placeholder="PIN (numerico)" inputmode="numeric" required/>
+        <select id="emp-role">
+          <option value="garcom">Garcom</option>
+          <option value="caixa">Caixa</option>
+          <option value="admin">Admin</option>
+        </select>
+        <div class="row">
+          <button type="submit" class="btn primary">Adicionar/Atualizar</button>
+          <button id="btn-emp-clear" type="button" class="btn outline">Limpar</button>
+        </div>
+      </form>
+      <div id="employees-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Produtos</h2>
+      <form id="form-add">
+        <input id="p-name" placeholder="Nome do produto" required/>
+        <input id="p-unit" placeholder="Unidade (ex: un, ml)"/>
+        <input id="p-price" placeholder="Preco (ex: 7.50)" inputmode="decimal"/>
+        <input id="p-qty" placeholder="Quantidade inicial" inputmode="numeric" required/>
+        <input id="p-threshold" placeholder="Alerta estoque baixo (ex: 5)" inputmode="numeric" />
+        <div class="row">
+          <button type="submit" class="btn primary">Salvar Produto</button>
+          <button id="btn-clear" type="button" class="btn outline">Limpar</button>
+        </div>
+      </form>
+      <div id="inventory-search"><input id="search" placeholder="Buscar produto..."></div>
+      <table id="table-inventory">
+        <thead><tr><th>Produto</th><th>Unidade</th><th>Preco</th><th>Quantidade</th><th>Alerta</th><th>Acoes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Vendas & Entradas</h2>
+      <form id="form-sale">
+        <select id="s-item"></select>
+        <input id="s-qty" placeholder="Quantidade" inputmode="numeric" required/>
+        <input id="s-price" placeholder="Preco por unidade (opcional)" inputmode="decimal"/>
+        <select id="s-emp"></select>
+        <button type="submit" class="btn danger">Registrar Venda</button>
+        <button id="btn-undo" type="button" class="btn outline">Desfazer ultima venda</button>
+      </form>
+      <form id="form-entry">
+        <select id="e-item"></select>
+        <input id="e-qty" placeholder="Quantidade" inputmode="numeric" required/>
+        <button type="submit" class="btn primary">Registrar Entrada</button>
+      </form>
+    </section>
+
+    <section class="panel wide">
+      <h2>Relatorios & Export</h2>
+      <div class="row summary-actions">
+        <button id="btn-export-json" class="btn outline">Exportar JSON</button>
+        <button id="btn-export-csv" class="btn outline">Exportar CSV (vendas)</button>
+        <button id="btn-download-chart" class="btn outline">Gerar grafico vendas (PNG)</button>
+        <button id="btn-reset" class="btn danger">Resetar dados</button>
+      </div>
+      <div id="sales-summary" class="summary"></div>
+      <table id="table-sales">
+        <thead><tr><th>Data</th><th>Produto</th><th>Qtd</th><th>Preco un.</th><th>Valor</th><th>Funcionario</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Dados locais em localStorage. Use exportacao para backup.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
